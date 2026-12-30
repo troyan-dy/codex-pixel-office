@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Агенты · Codex</title>
+<link rel="stylesheet" href="/graph.css">
+<script defer src="/art.js"></script>
+<script defer src="/flow.js"></script>
+<script defer src="/graph.js"></script>
+</head>
+<body>
+<dialog id="sidebar" aria-labelledby="sideTitle">
+ <div class="sidehead"><h2 id="sideTitle">Сессии</h2><button class="iconbtn" id="closeSide" aria-label="Закрыть список сессий" title="Закрыть список сессий"></button></div>
+ <label id="searchBox"><input id="filter" type="search" placeholder="Найти сессию" aria-label="Найти сессию" autocomplete="off"></label>
+ <nav id="sessionList" aria-label="Сессии Codex"></nav>
+</dialog>
+<div id="workspace">
+<header>
+ <button class="iconbtn" id="openSide" title="Список сессий" aria-label="Список сессий" aria-controls="sidebar"></button>
+ <h1>Агенты</h1><span class="slash" aria-hidden="true">/</span>
+ <button id="session" aria-label="Выбрать сессию" aria-controls="sidebar"><span id="sessionName">Авто</span></button>
+ <span id="sync" title="Последнее обновление">Запуск…</span>
+ <button class="iconbtn" id="theme" popovertarget="appearance" aria-label="Тема оформления" title="Тема оформления"></button>
+ <div popover id="appearance" role="group" aria-label="Тема оформления"></div>
+</header>
+<main>
+<div id="warning" role="alert" hidden>Нет связи с монитором. Данные не обновляются.</div>
+<div class="tools">
+ <div class="tabs" role="group" aria-label="Вид"><button id="officeTab" aria-controls="office" aria-pressed="true">Офис</button><button id="flowTab" aria-controls="flow" aria-pressed="false">Граф задач</button></div>
+ <span id="caption"></span>
+</div>
+<section id="office">
+ <div id="room"><canvas id="scene" aria-hidden="true"></canvas><div id="targets" aria-label="Агенты"></div></div>
+ <div id="counts"></div>
+ <div id="details"></div>
+</section>
+<section id="flow" hidden></section>
+</main>
+</div>
+</body>
+</html>
